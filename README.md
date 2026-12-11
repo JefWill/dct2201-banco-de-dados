@@ -60,6 +60,19 @@ Em cada pasta `ambiente1` e `ambiente2`, copie o `.env.example` para `.env`, def
 
 `docker compose down` remove os contêineres e mantém o volume. `docker compose down -v` também apaga os dados daquele projeto.
 
+## Tarefa 05 — Acesso a Dados: Driver Direto (`mysql2`) e ORM (`TypeORM`)
+
+Os arquivos estão em [`tarefa05/`](tarefa05/), reutilizando o banco `biblioteca` e o usuário `app_biblioteca` configurados na Tarefa 03:
+
+| Arquivo | Finalidade |
+|---|---|
+| [`tarefa05/src/acesso_direto.ts`](tarefa05/src/acesso_direto.ts) | Parte A: conexão direta com `mysql2/promise`, inserção transacional parametrizada e consulta `INNER JOIN`. |
+| [`tarefa05/src/entities/Autor.ts`](tarefa05/src/entities/Autor.ts) | Parte B: entidade `Autor` mapeada para `autores` (`1:N`). |
+| [`tarefa05/src/entities/Livro.ts`](tarefa05/src/entities/Livro.ts) | Parte B: entidade `Livro` mapeada para `livros` (`ManyToOne` para `Autor`). |
+| [`tarefa05/src/data-source.ts`](tarefa05/src/data-source.ts) | Configuração do `DataSource` do TypeORM com `logging: true`. |
+| [`tarefa05/src/com_orm.ts`](tarefa05/src/com_orm.ts) | Parte B: persistência via repositório (*Data Mapper*) e consulta com *Eager Loading* (`relations: { autor: true }`). |
+| [`tarefa05/README.md`](tarefa05/README.md) | Instruções de instalação e execução da Tarefa 05. |
+
 ## Entrega
 
 O relatório fica exclusivamente em `database/20262/JefWill/tarefa03.md` no fork [JefWill/bsi-tasks](https://github.com/JefWill/bsi-tasks). O PR para a disciplina deve conter apenas esse Markdown. No SIGAA, devem ser informados o link do PR e o link deste repositório pessoal.

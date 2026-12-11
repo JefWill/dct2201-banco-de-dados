@@ -1,0 +1,22 @@
+{
+  "name": "dct2201-tarefa05",
+  "version": "1.0.0",
+  "description": "Tarefa 05 - Acesso a Dados: Driver Direto (mysql2) e ORM (TypeORM) - DCT2201",
+  "private": true,
+  "scripts": {
+    "parte-a": "tsx src/acesso_direto.ts",
+    "parte-b": "tsx src/com_orm.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.12.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
